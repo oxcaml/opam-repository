@@ -10,8 +10,8 @@ Start by creating a new switch including our repository in OPAM:
 # Update to make sure you get the latest version of all packages
 opam update --all
 # This may take some time to install
-opam switch create 5.2.0+ox --repos ox=git+https://github.com/oxcaml/opam-repository.git,default
-eval $(opam env --switch 5.2.0+ox)
+opam switch create 5.4.0+ox --repos ox=git+https://github.com/oxcaml/opam-repository.git,default
+eval $(opam env --switch 5.4.0+ox)
 ```
 
 If the installation was successful, you can now use OxCaml!
