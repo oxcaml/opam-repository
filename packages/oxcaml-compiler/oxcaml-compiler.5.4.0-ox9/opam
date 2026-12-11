@@ -73,7 +73,7 @@ build: [
   [
     "sh"
     "-exc"
-    "unset INSIDE_DUNE; PATH=%{build}%/init_deps/bin/:$PATH make -j%{jobs}%"
+    "PATH=%{build}%/init_deps/bin/:$PATH make -j%{jobs}%"
   ]
   ["sh" "./write-config.sh" name "-v" "release:string" "5.4.0-ox9" "-v" "commit:string" "c4aac9393f6763c9697206a972e112eb89bcc244"]
 ]
