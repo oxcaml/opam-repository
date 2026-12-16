@@ -1,0 +1,42 @@
+opam-version: "2.0"
+synopsis: "Pure-OxCaml SIMD-accelerated, zero-alloc streaming JSON parser"
+description: """
+ox_simd_json is a pure-OxCaml RFC 8259 JSON parser built with ocaml_simd
+(AVX2/SSE4.2/PCLMULQDQ + scalar fallback), unboxed numbers (int64_u/float#),
+stack-allocated local_ cursors, and compiler-checked [@zero_alloc] hot paths.
+"""
+maintainer: ["cryogenicdeadfrost <abhradeepbasak07@gmail.com>"]
+authors: ["Abhradeep Basak <abhradeepbasak07@gmail.com>"]
+license: "MIT"
+homepage: "https://github.com/cryogenicdeadfrost/ox_simd_json"
+bug-reports: "https://github.com/cryogenicdeadfrost/ox_simd_json/issues"
+dev-repo: "git+https://github.com/cryogenicdeadfrost/ox_simd_json.git"
+x-maintenance-intent: ["(latest)"]
+available: arch = "x86_64"
+depends: [
+  "dune" {>= "3.17"}
+  "ocaml" {>= "5.2.0"}
+  "oxcaml-compiler" {>= "5.4.0-ox9"}
+  "ocaml_simd" {>= "v0.18~preview.133.03+642"}
+  "ocaml_intrinsics_kernel" {>= "v0.18~preview.133.03+642"}
+  "yojson" {with-test}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+  ]
+]
+url {
+  src: "https://github.com/cryogenicdeadfrost/ox_simd_json/archive/refs/tags/v0.1.0.tar.gz"
+  checksum: [
+    "sha256=6504ed8403d9befcd0a3aa069864daa6fe27bb7663be825affa41545a4b93121"
+  ]
+}
